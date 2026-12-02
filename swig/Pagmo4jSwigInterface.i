@@ -131,6 +131,7 @@ extern "C" {
 %typemap(javainterfaces) pagmo::moead              "io.github.pagmonet.pagmonet4j.algorithms.IAlgorithm, AutoCloseable"
 %typemap(javainterfaces) pagmo::moead_gen          "io.github.pagmonet.pagmonet4j.algorithms.IAlgorithm, AutoCloseable"
 %typemap(javainterfaces) pagmo::nsga2              "io.github.pagmonet.pagmonet4j.algorithms.IAlgorithm, AutoCloseable"
+%typemap(javainterfaces) pagmo::nsga3              "io.github.pagmonet.pagmonet4j.algorithms.IAlgorithm, AutoCloseable"
 %typemap(javainterfaces) pagmo::nspso              "io.github.pagmonet.pagmonet4j.algorithms.IAlgorithm, AutoCloseable"
 %typemap(javainterfaces) pagmo::null_algorithm     "io.github.pagmonet.pagmonet4j.algorithms.IAlgorithm, AutoCloseable"
 %typemap(javainterfaces) pagmo::sea                "io.github.pagmonet.pagmonet4j.algorithms.IAlgorithm, AutoCloseable"
@@ -166,6 +167,7 @@ extern "C" {
 %typemap(javaimports) pagmo::moead            "import io.github.pagmonet.pagmonet4j.algorithms.*;"
 %typemap(javaimports) pagmo::moead_gen        "import io.github.pagmonet.pagmonet4j.algorithms.*;"
 %typemap(javaimports) pagmo::nsga2            "import io.github.pagmonet.pagmonet4j.algorithms.*;"
+%typemap(javaimports) pagmo::nsga3            "import io.github.pagmonet.pagmonet4j.algorithms.*;"
 %typemap(javaimports) pagmo::nspso            "import io.github.pagmonet.pagmonet4j.algorithms.*;"
 %typemap(javaimports) pagmo::null_algorithm   "import io.github.pagmonet.pagmonet4j.algorithms.*;"
 %typemap(javaimports) pagmo::pso_gen          "import io.github.pagmonet.pagmonet4j.algorithms.*;"
@@ -233,7 +235,8 @@ extern "C" {
         @Override public java.util.Map<String, Object> getRawFields() {
             return java.util.Map.of(
                 "generation", generation, "function_evaluations", functionEvaluations,
-                "best_fitness", bestFitness, "dx", dx);
+                "best_fitness", bestFitness, "function_evaluation_difference", functionEvaluationDifference,
+                "dx", dx);
         }
         @Override public String toDisplayString() {
             return "gen=" + generation + ", fevals=" + functionEvaluations +
@@ -762,6 +765,42 @@ PAGMO4J_SIMPLE_ALGO_CODE(null_algorithm)
     public record Nsga2LogLine(long generation, long functionEvaluations,
                                java.util.List<Double> fitnessVector) implements IAlgorithmLogLine {
         @Override public String getAlgorithmName() { return "nsga2"; }
+        @Override public java.util.Map<String, Object> getRawFields() {
+            return java.util.Map.of("generation", generation, "function_evaluations", functionEvaluations,
+                "fitness_vector", fitnessVector);
+        }
+        @Override public String toDisplayString() {
+            return "gen=" + generation + ", fevals=" + functionEvaluations +
+                   ", objectives=" + fitnessVector.size();
+        }
+    }
+%}
+
+%typemap(javacode) pagmo::nsga3 %{
+    public java.util.List<Nsga3LogLine> getTypedLogLines() {
+        int count = get_log_entry_count();
+        java.util.List<Nsga3LogLine> out = new java.util.ArrayList<>(count);
+        for (int i = 0; i < count; i++) {
+            MoVectorLogEntry e = get_log_entry(i);
+            try {
+                DoubleVector v = e.getFitness();
+                int n = (int) v.size();
+                java.util.List<Double> fitness = new java.util.ArrayList<>(n);
+                for (int j = 0; j < n; j++) fitness.add(v.get(j));
+                v.delete();
+                out.add(new Nsga3LogLine(e.getGen(), e.getFevals().longValue(), fitness));
+            } finally { e.delete(); }
+        }
+        return out;
+    }
+    @Override public java.util.List<IAlgorithmLogLine> getLogLines() {
+        return new java.util.ArrayList<>(getTypedLogLines());
+    }
+    @Override public void close() { delete(); }
+
+    public record Nsga3LogLine(long generation, long functionEvaluations,
+                               java.util.List<Double> fitnessVector) implements IAlgorithmLogLine {
+        @Override public String getAlgorithmName() { return "nsga3"; }
         @Override public java.util.Map<String, Object> getRawFields() {
             return java.util.Map.of("generation", generation, "function_evaluations", functionEvaluations,
                 "fitness_vector", fitnessVector);
@@ -1331,6 +1370,7 @@ namespace pagmo {
 %include "swigInterfaceFiles/algorithms/moead.i"
 %include "swigInterfaceFiles/algorithms/moead_gen.i"
 %include "swigInterfaceFiles/algorithms/nsga2.i"
+%include "swigInterfaceFiles/algorithms/nsga3.i"
 
 namespace pagmo {
     %include "swigInterfaceFiles/algorithms/cmaes.i"

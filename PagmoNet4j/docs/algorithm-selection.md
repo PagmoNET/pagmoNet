@@ -35,6 +35,7 @@ These algorithms return a Pareto-front approximation.
 | pagmo2 name | PagmoNet4j class | Notes |
 |-------------|------------------|-------|
 | NSGA-II | `nsga2` | Classic non-dominated sorting GA; general purpose |
+| NSGA-III | `nsga3` | Reference-direction variant of NSGA-II for many-objective problems (3+ objectives); needs a population at least as large as the number of reference directions |
 | MOEA/D | `moead` | Decomposition-based; fast on well-structured fronts |
 | MOEA/D-GEN | `moead_gen` | Generational variant of MOEA/D |
 | Non-dominated PSO | `nspso` | PSO extended to multi-objective |

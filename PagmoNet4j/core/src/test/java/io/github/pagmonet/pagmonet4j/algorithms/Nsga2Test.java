@@ -38,4 +38,16 @@ class Nsga2Test extends AlgorithmTestBase {
                 "generic getLogLines() must project every typed line (was emptyList() before the fix)");
         }
     }
+
+    @Test
+    void populationSizeNeedNotBeDivisibleByFour() {
+        // pagmo 2.20 relaxed the multiple-of-four requirement for NSGA-II/III.
+        try (TwoDimensionalMultiObjectiveProblem prob = new TwoDimensionalMultiObjectiveProblem();
+             problem wrapped = new problem(prob);
+             nsga2 algo = new nsga2(2L);
+             population pop = new population(wrapped, 15L, 2L);
+             population evolved = algo.evolve(pop)) {
+            assertEquals(15L, evolved.size());
+        }
+    }
 }

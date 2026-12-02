@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using pagmo;
+using Tests.Pagmo.NET.TestProblems;
 
 namespace Tests.Pagmo.NET.Algorithms;
 
@@ -15,7 +16,8 @@ public class Test_nsga2 : TestAlgorithmBase
     public override void TestNameIsCorrect()
     {
         using var algorithm = CreateAlgorithm();
-        Assert.AreEqual("NSGA-II:", algorithm.get_name());
+        // pagmo 2.20 completed the previously truncated "NSGA-II:" name string.
+        Assert.AreEqual("NSGA-II: Non-dominated Sorting Genetic Algorithm II", algorithm.get_name());
     }
 
     public override bool SupportsGeneration => false;
@@ -25,5 +27,16 @@ public class Test_nsga2 : TestAlgorithmBase
     public override bool MultiObjective => true;
     public override bool IntegerProgramming => false;
     public override bool Stochastic => false;
-}
 
+    [Test]
+    public void PopulationSizeNeedNotBeDivisibleByFour()
+    {
+        // pagmo 2.20 relaxed the multiple-of-four requirement for NSGA-II/III.
+        using var problem = new TwoDimensionalMultiObjectiveProblemWrapper();
+        using var algorithm = new nsga2(2u);
+        using var pop = new population(problem, 15u, 2u);
+
+        using var evolved = algorithm.evolve(pop);
+        Assert.That(evolved.size(), Is.EqualTo(15u));
+    }
+}

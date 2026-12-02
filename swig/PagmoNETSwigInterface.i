@@ -140,6 +140,7 @@ namespace pagmo {
 %include swigInterfaceFiles/algorithms/moead.i
 %include swigInterfaceFiles/algorithms/moead_gen.i
 %include swigInterfaceFiles/algorithms/nsga2.i
+%include swigInterfaceFiles/algorithms/nsga3.i
 %include swigInterfaceFiles/batch_evaluators/default_bfe.i
 %include swigInterfaceFiles/batch_evaluators/member_bfe.i
 %include swigInterfaceFiles/batch_evaluators/thread_bfe.i

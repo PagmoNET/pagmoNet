@@ -231,7 +231,7 @@ static string GetPagmoReference(string typeName)
     string[] algorithmTypes =
     [
         "bee_colony","cmaes","compass_search","cstrs_self_adaptive","de","de1220","gaco","gwo","ihs","ipopt","maco",
-        "mbh","moead","moead_gen","nsga2","nspso","null_algorithm","pso","pso_gen","sade","sea","sga",
+        "mbh","moead","moead_gen","nsga2","nsga3","nspso","null_algorithm","pso","pso_gen","sade","sea","sga",
         "simulated_annealing","xnes","nlopt"
     ];
     if (algorithmTypes.Contains(typeName, StringComparer.Ordinal))

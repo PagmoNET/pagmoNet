@@ -32,6 +32,7 @@ class AlgorithmInteropTest {
     @Test void compassSearch()         { try (compass_search a = new compass_search(10L))   { assertNormalized(a); } }
     @Test void ihs()                   { try (ihs a = new ihs(5L))                          { assertNormalized(a); } }
     @Test void nsga2()                 { try (nsga2 a = new nsga2(2L))                      { assertNormalized(a); } }
+    @Test void nsga3()                 { try (nsga3 a = new nsga3(2L))                      { assertNormalized(a); } }
     @Test void moead()                 { try (moead a = new moead(2L))                      { assertNormalized(a); } }
     @Test void moeadGen()              { try (moead_gen a = new moead_gen(2L))              { assertNormalized(a); } }
     @Test void maco()                  { try (maco a = new maco(2L))                        { assertNormalized(a); } }

@@ -25,12 +25,13 @@ namespace pagmoNetWrap {
 // Guard against the pagmo archipelago invariant violation that otherwise surfaces, much later and
 // cryptically, as "cannot access the migrants of the island" during evolve(). pagmo grows the
 // migrants database one entry per island (via push_back) but grows the topology BOTH per push_back
-// AND on set_topology; it performs no validation (see pagmo archipelago.cpp set_topology). So a
+// AND on set_topology. Since pagmo 2.20, set_topology pads an UNDERSIZED topology up to the island
+// count, but it still never rejects an OVERSIZED one (see pagmo archipelago.cpp set_topology). So a
 // pre-sized connected topology (e.g. ring(8)) set on an archipelago, followed by push_back, leaves
 // the topology with more vertices than islands, and migration then indexes past the migrants db.
 // Rejecting num_vertices > island-count up front turns that latent runtime crash into an immediate,
-// clear error. (num_vertices <= island-count is safe: unconnected/undersized topologies simply
-// leave some islands without migration edges.)
+// clear error. (num_vertices <= island-count is safe: pagmo pads undersized topologies, so any
+// islands beyond the original vertex count simply have no migration edges.)
 inline void require_topology_fits(std::size_t num_vertices, std::size_t num_islands, const char *fn) {
     if (num_vertices > num_islands) {
         throw std::invalid_argument(
@@ -265,6 +266,12 @@ inline void require_topology_fits(std::size_t num_vertices, std::size_t num_isla
 
     std::string get_topology_name() const {
         return self->get_topology().get_name();
+    }
+
+    // Vertex count of the archipelago's current topology (pagmo >= 2.20 keeps this in sync with the island
+    // count: set_topology pads an undersized topology and push_back grows it).
+    std::size_t get_topology_num_vertices() const {
+        return self->get_topology().num_vertices();
     }
 
     void set_topology_unconnected(const pagmo::unconnected &t) {

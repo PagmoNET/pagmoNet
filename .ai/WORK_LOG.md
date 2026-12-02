@@ -4,6 +4,41 @@ Active journal for cross-session / cross-device continuity. Newest session on to
 
 ---
 
+## 2026-12-01 - pagmo 2.19.1 -> 2.20.0 upgrade (v1.0.0 is already RELEASED)
+
+**Status correction:** `v1.0.0` was tagged 2026-08-12 (rc.1..rc.7 before it). Every "NOT yet validated /
+Remaining TODO" list below this entry is historical - 1.0 has shipped.
+
+**Pin decision:** upstream has no `v2.20.1` tag (changelog lists 2.20.1 as unreleased; it only adds an MBH
+bounds fix), so the port pins **v2.20.0**. Take 2.20.1 when it is tagged.
+
+Done (all local, Windows; nothing committed - Sam commits):
+- `ports/pagmo2`: version 2.20.0, new SHA512, dropped `0002-find-tbb` and `0004-support-eigen3-5` (fixed
+  upstream), rebased `0001-doxygen` and `0003-disable-werror` (now `0002-disable-werror`). Synced into
+  `C:\src\vcpkg\ports\pagmo2` and rebuilt `x64-windows` + `x64-windows-static-md` there.
+- `swig/pagmo/`: re-mirrored every header from the 2.20.0 tag (adds `algorithms/nsga3.hpp`,
+  `detail/nsga3_impl.hpp`, `detail/reference_point.hpp`); hand-maintained `config.hpp` bumped to 2.20.0
+  (and `<ciso646>` -> `<vector>` like upstream).
+- New: `nsga3.i` (+ C# `nsga3.cs`, `AlgorithmInterop` entry, Java typemaps/`Nsga3LogLine`), `de.set_bfe`,
+  `topology.num_vertices()`, `archipelago.get_topology_num_vertices()`.
+- Java parity fix: `de` `getRawFields()` was missing `function_evaluation_difference`.
+- Checked and NO change needed: Ipopt return-code enum (`native/ipopt_c_interface.h`) already matches
+  upstream's 20-entry table; `archipelago.i` `require_topology_fits` guard is still needed (upstream only
+  pads undersized topologies, never rejects oversized ones) - comment updated.
+- Tests: 593 -> 643 C# tests, all passing. NSGA-II name assertion updated to the full 2.20 string.
+- LICENSING / NOTICE / THIRD_PARTY_LICENSES bumped; embedded LGPL/GPL texts verified byte-identical
+  (whitespace-normalised) to 2.20.0 `COPYING.*`.
+
+Local-build notes: no `pwsh` 7 on this box; the SWIG regen script needs it (`?.`), so SWIG was run directly
+(same args as the script - it does no post-processing). `scripts/build-native.ps1` runs under Windows
+PowerShell 5.1 with `VCPKG_ROOT=C:\src\vcpkg`. To run C# tests put `native\win-build` on `PATH`.
+
+Known/unrelated: `check-handwritten-api-docs.ps1` fails on 23 undocumented members in
+`pagmoExtensions/archipelago.cs` (`ExclusiveCloneAdapter`) - pre-existing. `docs/api-reference.md` is stale
+(generated 2026-04-18); regenerating it creates ~600 lines of unrelated churn, so it was left alone.
+
+---
+
 ## 2026-07-15 (later) — rc1 reached publish (mac fix worked!); two GitHub-Release bugs; going to rc2
 
 The arm64-only mac change worked — rc1 built + clean-roomed all platforms with no Intel-runner hang,
