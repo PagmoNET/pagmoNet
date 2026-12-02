@@ -185,15 +185,17 @@ jobs:
         with:
           dotnet-version: '10.x'
 
-      - name: Install SWIG + PowerShell
+      - name: Install PowerShell
         run: |
           sudo apt-get update
-          sudo apt-get install -y swig
           source /etc/os-release
           wget -q "https://packages.microsoft.com/config/ubuntu/${VERSION_ID}/packages-microsoft-prod.deb" -O ms-prod.deb
           sudo dpkg -i ms-prod.deb
           sudo apt-get update
           sudo apt-get install -y powershell
+
+      - name: Install SWIG
+        uses: ./.github/actions/setup-swig
 
       # The companion packs a ProjectReference to the base, so the base managed assembly must
       # compile -- which needs its generated bindings. No native wrapper is built here.

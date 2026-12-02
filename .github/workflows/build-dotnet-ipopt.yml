@@ -39,8 +39,7 @@ jobs:
           dotnet-version: '10.x'
 
       - name: Install SWIG
-        run: choco install swig --yes
-        shell: pwsh
+        uses: ./.github/actions/setup-swig
 
       - name: Regenerate C# bindings (ipopt is unconditional; loaded at runtime)
         run: pwsh pagmo.NET/createSwigWrappersAndPlaceThem.ps1
@@ -127,9 +126,12 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake build-essential swig curl zip unzip tar \
+          sudo apt-get install -y cmake build-essential curl zip unzip tar \
             autoconf autoconf-archive automake libtool libmumps-seq-dev \
             coinor-libipopt-dev
+
+      - name: Install SWIG
+        uses: ./.github/actions/setup-swig
 
       # coinor-libipopt-dev puts libipopt.so on the default loader path, so the base's
       # deferred_ipopt dlopen resolves it at test time (this job proves the base + a system
@@ -196,7 +198,10 @@ jobs:
           dotnet-version: '10.x'
 
       - name: Install build tools
-        run: brew install autoconf autoconf-archive automake libtool swig powershell micromamba
+        run: brew install autoconf autoconf-archive automake libtool powershell micromamba
+
+      - name: Install SWIG
+        uses: ./.github/actions/setup-swig
 
       - name: Install MUMPS and IPOPT (macOS via conda-forge)
         run: |

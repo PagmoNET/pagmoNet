@@ -4,6 +4,23 @@ Active journal for cross-session / cross-device continuity. Newest session on to
 
 ---
 
+## 2026-12-01 (later) - SWIG 4.4.0 -> 4.5.1 (branch `swig-4.5.1`, on top of `pagmo-2.20-support`)
+
+- Regenerating with 4.5.1 changes nothing but the version comment (+ C# zero-initialising the return
+  variable, a documented 4.5.0 change). Same single warning (bfe `operator()`). Validated locally on
+  Windows: C# 643/643, Java+Kotlin 577 pass / 0 fail.
+- CI never pinned SWIG (choco/apt/brew, Ubuntu apt is old). Now pinned via `scripts/swig-version.txt` +
+  `scripts/swig-checksums.txt`; `.github/actions/setup-swig` (Windows: official zip; Linux/macOS: source
+  build via `scripts/install-swig.sh`, cached) is used by all workflows. NOT yet exercised on Actions or
+  on Linux/macOS (no WSL here) - first CI run is the real test. To bump SWIG: change the version file and
+  add both hashes.
+- 4.5.x offers nothing that removes our hand-written tuple/log boilerplate (still no C#/Java std::tuple);
+  `std_function.i` is C++->target only. Spike worth doing (independent of SWIG version): `%include` the
+  pagmo algorithm headers directly instead of re-declaring each class in the per-algorithm `.i` (de/nsga2/
+  nsga3/pso parse cleanly on 4.4.0 and 4.5.1; core classes population/problem/topology/archipelago do not).
+
+---
+
 ## 2026-12-01 - pagmo 2.19.1 -> 2.20.0 upgrade (v1.0.0 is already RELEASED)
 
 **Status correction:** `v1.0.0` was tagged 2026-08-12 (rc.1..rc.7 before it). Every "NOT yet validated /

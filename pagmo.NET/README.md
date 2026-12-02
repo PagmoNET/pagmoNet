@@ -6,7 +6,7 @@
 providing high-quality metaheuristic and gradient-based optimization routines with multi-island
 parallel evolution support.
 
-The wrapper is built with [SWIG 4.4](https://www.swig.org/) and supports Windows x64, Linux x64, and macOS (arm64 + x86_64 universal binary).
+The wrapper is built with [SWIG 4.5](https://www.swig.org/) and supports Windows x64, Linux x64, and macOS (arm64 + x86_64 universal binary).
 
 > **Using Java or Kotlin?** The same pagmo2 core is also wrapped as **[PagmoNet4j](https://github.com/PagmoNET/pagmoNet)** — the two APIs are kept deliberately close.
 
