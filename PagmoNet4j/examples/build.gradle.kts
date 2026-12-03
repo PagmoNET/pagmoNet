@@ -24,7 +24,7 @@ kotlin {
 }
 
 // "+" floats to the newest published version, so this never needs bumping per release.
-// Pin it to an explicit version (e.g. "1.0.0") for a reproducible build.
+// Pin it to an explicit version (e.g. "1.1.0") for a reproducible build.
 val pagmoVersion = "+"
 
 dependencies {

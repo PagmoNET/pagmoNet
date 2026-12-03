@@ -33,7 +33,7 @@ repositories {
     }
 }
 dependencies {
-    implementation("io.github.pagmonet:pagmonet4j-ipopt:1.0.0")
+    implementation("io.github.pagmonet:pagmonet4j-ipopt:1.1.0")
 }
 ```
 

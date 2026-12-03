@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 34bad69..dfb942d 100644
+index 937141d..9576e52 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -398,8 +398,8 @@ endif()
+@@ -423,8 +423,8 @@ endif()
  configure_file("${CMAKE_CURRENT_SOURCE_DIR}/config.hpp.in" "${CMAKE_CURRENT_BINARY_DIR}/include/pagmo/config.hpp" @ONLY)
  
  # Configure the doc files.

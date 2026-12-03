@@ -74,5 +74,61 @@ namespace Tests.Pagmo.NET.Algorithms
             Assert.That((ulong)raw["function_evaluations"], Is.EqualTo(typedLines[0].FunctionEvaluations));
             Assert.That((double)raw["best_fitness"], Is.EqualTo(typedLines[0].BestFitness));
         }
+
+        private static pso MakePso(uint generations, bool memory)
+            => new pso(generations, 0.7298, 2.05, 2.05, 0.5, 5u, 2u, 4u, memory, 7u);
+
+        private static double[] Flatten(population pop)
+        {
+            using var xs = pop.get_x();
+            var values = new System.Collections.Generic.List<double>();
+            for (var i = 0; i < xs.Count; i++)
+            {
+                using var x = xs[i];
+                for (var j = 0; j < x.Count; j++) values.Add(x[j]);
+            }
+            return values.ToArray();
+        }
+
+        private static double[] EvolveTwice(bool memory)
+        {
+            using var problem = new TwoDimensionalSingleObjectiveProblemWrapper();
+            using var start = new population(problem, 16u, 2u);
+            using var algorithm = MakePso(5u, memory);
+            using var middle = algorithm.evolve(start);
+            using var end = algorithm.evolve(middle);
+            return Flatten(end);
+        }
+
+        private static double[] EvolveOnce(bool memory)
+        {
+            using var problem = new TwoDimensionalSingleObjectiveProblemWrapper();
+            using var start = new population(problem, 16u, 2u);
+            using var algorithm = MakePso(10u, memory);
+            using var end = algorithm.evolve(start);
+            return Flatten(end);
+        }
+
+        [Test]
+        public void MemoryCarriesFullSwarmStateAcrossEvolveCalls()
+        {
+            // pagmo 2.20: with memory on, 5 + 5 generations is the same run as 10 generations.
+            Assert.That(EvolveTwice(memory: true), Is.EqualTo(EvolveOnce(memory: true)));
+        }
+
+        [Test]
+        public void WithoutMemorySwarmStateIsRebuiltOnEachEvolveCall()
+        {
+            Assert.That(EvolveTwice(memory: false), Is.Not.EqualTo(EvolveOnce(memory: false)));
+        }
+
+        [TestCase(double.NaN, 2.05, 2.05, 0.5, TestName = "Pso_RejectsNonFiniteOmega")]
+        [TestCase(0.7, double.NaN, 2.05, 0.5, TestName = "Pso_RejectsNonFiniteEta1")]
+        [TestCase(0.7, 2.05, double.NaN, 0.5, TestName = "Pso_RejectsNonFiniteEta2")]
+        [TestCase(0.7, 2.05, 2.05, double.NaN, TestName = "Pso_RejectsNonFiniteMaxVelocity")]
+        public void NonFiniteParametersAreRejected(double omega, double eta1, double eta2, double maxVelocity)
+        {
+            Assert.Catch(() => { using var _ = new pso(1u, omega, eta1, eta2, maxVelocity); });
+        }
     }
 }

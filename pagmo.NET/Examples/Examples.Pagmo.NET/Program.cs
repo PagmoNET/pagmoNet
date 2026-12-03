@@ -251,6 +251,11 @@ internal static class Program
         archi.set_migration_type(MigrationType.P2P);
         archi.set_migrant_handling(MigrantHandling.Preserve);
 
+        // Without a topology islands never exchange individuals (the default is "unconnected").
+        // Set an EMPTY ring first: it grows by one vertex with every island pushed below.
+        using var topology = new ring();
+        archi.set_topology_ring(topology);
+
         using var replacementPolicy = usePolicies ? new fair_replace() : null;
         using var selectionPolicy = usePolicies ? new select_best() : null;
 

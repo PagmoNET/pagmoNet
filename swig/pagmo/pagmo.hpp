@@ -1,4 +1,4 @@
-/* Copyright 2017-2021 PaGMO development team
+/* Copyright 2017-2026 PaGMO development team
 
 This file is part of the PaGMO library.
 
@@ -79,6 +79,7 @@ see https://www.gnu.org/licenses/. */
 #include <pagmo/algorithms/moead_gen.hpp>
 #include <pagmo/algorithms/not_population_based.hpp>
 #include <pagmo/algorithms/nsga2.hpp>
+#include <pagmo/algorithms/nsga3.hpp>
 #include <pagmo/algorithms/nspso.hpp>
 #include <pagmo/algorithms/null_algorithm.hpp>
 #include <pagmo/algorithms/pso.hpp>
@@ -93,10 +94,9 @@ see https://www.gnu.org/licenses/. */
 #include <pagmo/algorithms/xnes.hpp>
 #endif
 
-// pagmo's real <pagmo/algorithms/ipopt.hpp> is deliberately NOT included: the `ipopt` algorithm
-// is pagmoNet::deferred_ipopt (SWIG-aliased to pagmo::ipopt), loaded at runtime via dlopen. Pulling
-// in pagmo's own class pagmo::ipopt collides with that alias and could link EPL libipopt into the
-// MPL-clean base if the installed pagmo happens to have the IPOPT feature.
+#if defined(PAGMO_WITH_IPOPT)
+#include <pagmo/algorithms/ipopt.hpp>
+#endif
 
 #if defined(PAGMO_WITH_NLOPT)
 #include <pagmo/algorithms/nlopt.hpp>

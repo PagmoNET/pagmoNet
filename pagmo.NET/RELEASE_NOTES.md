@@ -1,5 +1,46 @@
 # Release Notes
 
+## v1.1.0
+
+The native layer now builds against **pagmo 2.20.0** (previously 2.19.1).
+
+### New
+
+- **`nsga3`** - the NSGA-III many-objective evolutionary algorithm, in both C# and Java/Kotlin, with the
+  same typed log (`Nsga3LogLine` / `getTypedLogLines()`), `set_bfe`, and `to_algorithm()` interop as `nsga2`.
+  Constructor: `nsga3(gen, cr, eta_c, mut, eta_mut, divisions, divisions_inner, random_mating, seed, use_memory)`.
+  The population must be at least as large as the number of reference directions (13 for 2 objectives at the
+  default 12 divisions).
+- **Batch fitness evaluation in `de`** - `de.set_bfe(bfe)` (same pattern as `cmaes`, `nsga2`, ...).
+- **`topology.num_vertices()`** on the generic topology, plus `archipelago.get_topology()` (a copy of the
+  current type-erased topology) and `archipelago.get_topology_num_vertices()`.
+
+### Behavior changes inherited from pagmo 2.20
+
+- `nsga2` / `nsga3` no longer require a population size divisible by four.
+- `nsga2`'s `get_name()` is now the complete `"NSGA-II: Non-dominated Sorting Genetic Algorithm II"` (it was
+  truncated to `"NSGA-II:"`).
+- Initial populations with non-finite or out-of-bounds genes are now rejected by `nsga2`, `nsga3`, `moead`,
+  `moead_gen` and `sga` instead of silently producing bad offspring.
+- `pso` with `memory = true` now carries positions, personal bests, velocities and the neighbourhood across
+  `evolve()` calls, so two 5-generation calls match one 10-generation call. Non-finite `omega`, `eta1`,
+  `eta2` or `max_vel` are rejected.
+- Upstream fixes for `ihs` / `bee_colony` hangs and other non-finite parameters.
+- `archipelago.set_topology*` pads an undersized topology up to the island count. Setting a topology with
+  *more* vertices than islands is still rejected up front (pagmo does not validate that).
+
+### Tooling
+
+- The native wrappers carry the release version (previously a hand-edited constant); the Windows DLLs now
+  have a version resource.
+- The archipelago examples (C# and Java) set a ring topology, so migration actually happens in them.
+- The bindings are generated with SWIG 4.5.1, now pinned for CI and local builds.
+
+### Fixed
+
+- The C# example project failed to load (invalid `--` inside an XML comment, present in 1.0.0).
+- Java: `de`'s generic log fields (`getRawFields()`) now include `function_evaluation_difference`, matching C#.
+
 ## v1.0.0
 
 First stable release of the PagmoNet family — C# (`Pagmo.NET`) and Java/Kotlin (`PagmoNet4j`)

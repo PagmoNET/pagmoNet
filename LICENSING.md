@@ -62,7 +62,7 @@ each base package's `NOTICE` file.
 
 | Component | License |
 |---|---|
-| pagmo2 2.19.1 | GPL-3.0-or-later **OR** LGPL-3.0-or-later (used here under **LGPL-3.0-or-later**) |
+| pagmo2 2.20.0 | GPL-3.0-or-later **OR** LGPL-3.0-or-later (used here under **LGPL-3.0-or-later**) |
 | NLopt | LGPL-2.1-or-later (portions MIT) |
 | Boost (any, graph, safe-numerics, serialization) | Boost Software License 1.0 |
 | Eigen 3 | MPL-2.0 (some modules BSD-3-Clause) |

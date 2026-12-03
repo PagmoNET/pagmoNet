@@ -1,0 +1,77 @@
+name: Setup SWIG
+description: >-
+  Installs the pinned SWIG version (scripts/swig-version.txt) with checksum verification and
+  puts it on PATH. Windows uses the official swigwin zip; Linux/macOS build the official source
+  tarball (distro packages are too old/unpinned). The install is cached per OS/arch/version.
+runs:
+  using: composite
+  steps:
+    - name: Read pinned SWIG version
+      id: ver
+      shell: bash
+      run: echo "version=$(tr -d '[:space:]' < '${{ github.workspace }}/scripts/swig-version.txt')" >> "$GITHUB_OUTPUT"
+
+    - name: Resolve SWIG install directory
+      id: dir
+      shell: bash
+      run: |
+        if [ "$RUNNER_OS" = "Windows" ]; then
+          echo "dir=C:/swig-${{ steps.ver.outputs.version }}" >> "$GITHUB_OUTPUT"
+        else
+          echo "dir=$HOME/.local/swig-${{ steps.ver.outputs.version }}" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Restore SWIG cache
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ steps.dir.outputs.dir }}
+        key: swig-${{ runner.os }}-${{ runner.arch }}-${{ steps.ver.outputs.version }}-${{ hashFiles('scripts/install-swig.sh', 'scripts/swig-checksums.txt') }}
+
+    - name: Build SWIG (Linux)
+      if: steps.cache.outputs.cache-hit != 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libpcre2-dev
+        bash "${{ github.workspace }}/scripts/install-swig.sh" "${{ steps.dir.outputs.dir }}" "${{ steps.ver.outputs.version }}"
+
+    - name: Build SWIG (macOS)
+      if: steps.cache.outputs.cache-hit != 'true' && runner.os == 'macOS'
+      shell: bash
+      run: |
+        brew install pcre2
+        bash "${{ github.workspace }}/scripts/install-swig.sh" "${{ steps.dir.outputs.dir }}" "${{ steps.ver.outputs.version }}"
+
+    - name: Download SWIG (Windows)
+      if: steps.cache.outputs.cache-hit != 'true' && runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        $version = '${{ steps.ver.outputs.version }}'
+        $zipName = "swigwin-$version.zip"
+        $line = Get-Content '${{ github.workspace }}/scripts/swig-checksums.txt' |
+          Where-Object { $_ -match "^[0-9a-f]{64}\s+$([regex]::Escape($zipName))$" } | Select-Object -First 1
+        if (-not $line) { throw "No checksum for $zipName in scripts/swig-checksums.txt" }
+        $expected = ($line -split '\s+')[0]
+        $zip = Join-Path $env:RUNNER_TEMP $zipName
+        $url = "https://downloads.sourceforge.net/project/swig/swigwin/swigwin-$version/$zipName"
+        # curl.exe, NOT Invoke-WebRequest: SourceForge serves PowerShell's browser-like user agent an
+        # HTML interstitial page instead of the file.
+        curl.exe --fail --silent --show-error --location --retry 3 --retry-delay 5 --output $zip $url
+        if ($LASTEXITCODE -ne 0) { throw "Download of $url failed (curl exit $LASTEXITCODE)" }
+        $actual = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
+        if ($actual -ne $expected) { throw "Checksum mismatch for $zipName`n  expected $expected`n  actual   $actual" }
+        Expand-Archive -Path $zip -DestinationPath '${{ steps.dir.outputs.dir }}' -Force
+
+    - name: Add SWIG to PATH
+      shell: bash
+      run: |
+        if [ "$RUNNER_OS" = "Windows" ]; then
+          echo "${{ steps.dir.outputs.dir }}/swigwin-${{ steps.ver.outputs.version }}" >> "$GITHUB_PATH"
+        else
+          echo "${{ steps.dir.outputs.dir }}/bin" >> "$GITHUB_PATH"
+        fi
+
+    - name: Verify SWIG version
+      shell: bash
+      run: swig -version | grep -F "SWIG Version ${{ steps.ver.outputs.version }}"

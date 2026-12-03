@@ -16,6 +16,8 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # Stamped into the native wrappers (native/cmake/PagmoNetVersion.cmake).
+  PAGMONET_VERSION: ${{ inputs.version }}
 
 jobs:
 
@@ -31,8 +33,7 @@ jobs:
           java-version: '21'
 
       - name: Install SWIG
-        run: choco install swig --yes
-        shell: pwsh
+        uses: ./.github/actions/setup-swig
 
       - name: Regenerate SWIG Java bindings
         run: |
@@ -65,6 +66,13 @@ jobs:
         run: pwsh PagmoNet4j/scripts/build-native.ps1 -Configuration Release
         shell: pwsh
 
+      - name: Verify the native DLL carries the release version
+        run: |
+          $actual = (Get-Item PagmoNet4j/pagmoWrapper/win-build/pagmonet4j.dll).VersionInfo.ProductVersion
+          $expected = $env:PAGMONET_VERSION -replace '^v', ''
+          if ($actual -ne $expected) { throw "PagmoNet4j/pagmoWrapper/win-build/pagmonet4j.dll reports '$actual', expected '$expected'" }
+        shell: pwsh
+
       - name: Upload native artifact
         uses: actions/upload-artifact@v4
         with:
@@ -85,8 +93,11 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake build-essential swig curl zip unzip tar \
+          sudo apt-get install -y cmake build-essential curl zip unzip tar \
             autoconf autoconf-archive automake libtool powershell
+
+      - name: Install SWIG
+        uses: ./.github/actions/setup-swig
 
       - name: Regenerate SWIG Java bindings
         run: |
@@ -134,7 +145,10 @@ jobs:
           java-version: '21'
 
       - name: Install build tools
-        run: brew install autoconf autoconf-archive automake libtool swig powershell
+        run: brew install autoconf autoconf-archive automake libtool powershell
+
+      - name: Install SWIG
+        uses: ./.github/actions/setup-swig
 
       - name: Create libm.tbd stub for Xcode 16.4+
         run: |
@@ -206,7 +220,7 @@ jobs:
           java-version: '21'
 
       - name: Install SWIG
-        run: sudo apt-get update && sudo apt-get install -y swig
+        uses: ./.github/actions/setup-swig
 
       - name: Regenerate SWIG Java bindings
         run: |

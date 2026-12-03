@@ -11,6 +11,7 @@ on:
       - 'scripts/**'
       - 'pagmo.NET/**'
       - '.github/workflows/build-dotnet.yml'
+      - '.github/actions/**'
   pull_request:
     branches: [main]
     paths:
@@ -21,6 +22,7 @@ on:
       - 'scripts/**'
       - 'pagmo.NET/**'
       - '.github/workflows/build-dotnet.yml'
+      - '.github/actions/**'
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -37,8 +39,7 @@ jobs:
           dotnet-version: '10.x'
 
       - name: Install SWIG
-        run: choco install swig --yes
-        shell: pwsh
+        uses: ./.github/actions/setup-swig
 
       - name: Regenerate SWIG C# bindings
         run: pwsh pagmo.NET/createSwigWrappersAndPlaceThem.ps1
@@ -82,8 +83,11 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake build-essential swig curl zip unzip tar \
+          sudo apt-get install -y cmake build-essential curl zip unzip tar \
             autoconf autoconf-archive automake libtool
+
+      - name: Install SWIG
+        uses: ./.github/actions/setup-swig
 
       - name: Regenerate SWIG C# bindings
         run: pwsh pagmo.NET/createSwigWrappersAndPlaceThem.ps1
@@ -129,7 +133,10 @@ jobs:
           dotnet-version: '10.x'
 
       - name: Install build tools
-        run: brew install autoconf autoconf-archive automake libtool swig
+        run: brew install autoconf autoconf-archive automake libtool
+
+      - name: Install SWIG
+        uses: ./.github/actions/setup-swig
 
       - name: Create libm.tbd stub for Xcode 16.4+
         run: |

@@ -73,6 +73,22 @@ namespace Tests.Pagmo.NET.Algorithms
             Assert.That((ulong)raw["function_evaluations"], Is.EqualTo(typedLines[0].FunctionEvaluations));
             Assert.That((double)raw["best_fitness"], Is.EqualTo(typedLines[0].BestFitness));
         }
+    
+
+        [Test]
+        public void BatchFitnessEvaluatorCanBeSet()
+        {
+            using var problem = new TwoDimensionalSingleObjectiveProblemWrapper();
+            using var algorithm = new pagmo.de(10u, 0.8, 0.9, 2u, 1e-6, 1e-6, 11u);
+            using var evaluator = new default_bfe().to_bfe();
+            algorithm.set_bfe(evaluator);
+            using var population = new population(problem, 16u, 2u);
+
+            using var evolved = algorithm.evolve(population);
+
+            Assert.That(evolved.size(), Is.EqualTo(16u));
+            using var evolvedProblem = evolved.get_problem();
+            Assert.That(evolvedProblem.get_fevals(), Is.GreaterThan(16ul), "evolving with a bfe must still evaluate trial vectors");
+        }
     }
 }
-
