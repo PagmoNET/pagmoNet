@@ -19,7 +19,7 @@
     the local/default; the release tag is what actually ships.
   -->
   <PropertyGroup>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
 </Project>

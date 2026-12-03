@@ -106,4 +106,35 @@ class Nsga3Test extends AlgorithmTestBase {
             assertTrue(first.toDisplayString().contains("objectives=2"));
         }
     }
+
+    @Test
+    void solvesAThreeObjectiveBenchmark() {
+        // 3 objectives with 12 divisions give 91 reference directions.
+        try (dtlz udp = new dtlz(2L, 7L, 3L);
+             problem wrapped = new problem(udp);
+             population pop = new population(wrapped, 92L, 2L);
+             nsga3 algo = new nsga3(50L, 1.0, 30.0, 1.0 / 7.0, 20.0, 12L, 0L, true, 5L, false);
+             population evolved = algo.evolve(pop)) {
+            var fitness = evolved.get_f();
+            assertEquals(92, fitness.size());
+            assertEquals(3, fitness.get(0).size());
+            assertTrue(udp.p_distance(evolved) < udp.p_distance(pop),
+                "the evolved population should be closer to the DTLZ2 Pareto front than the random start");
+        }
+    }
+
+    @Test
+    void innerReferenceLayerIsAppliedForManyObjectives() {
+        // 8 objectives, 3 outer + 2 inner divisions give 120 + 36 = 156 reference directions.
+        try (dtlz udp = new dtlz(2L, 12L, 8L);
+             problem wrapped = new problem(udp);
+             nsga3 algo = new nsga3(1L, 1.0, 30.0, 0.1, 20.0, 3L, 2L, true, 5L, false);
+             population exact = new population(wrapped, 156L, 2L);
+             population evolved = algo.evolve(exact);
+             population tooSmall = new population(wrapped, 155L, 2L)) {
+            assertEquals(156L, evolved.size());
+            RuntimeException ex = assertThrows(RuntimeException.class, () -> algo.evolve(tooSmall));
+            assertTrue(ex.getMessage().contains("156"), ex.getMessage());
+        }
+    }
 }

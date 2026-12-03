@@ -16,6 +16,8 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # Stamped into the native wrappers (native/cmake/PagmoNetVersion.cmake).
+  PAGMONET_VERSION: ${{ inputs.version }}
 
 jobs:
 
@@ -62,6 +64,13 @@ jobs:
         run: |
           $env:PATH = "$(Resolve-Path native\win-build);$env:PATH"
           dotnet test pagmo.NET/Tests/Tests.Pagmo.NET/Tests.Pagmo.NET.csproj -p:Platform=x64 --logger "console;verbosity=minimal"
+        shell: pwsh
+
+      - name: Verify the native DLL carries the release version
+        run: |
+          $actual = (Get-Item native/win-build/PagmoWrapper.dll).VersionInfo.ProductVersion
+          $expected = $env:PAGMONET_VERSION -replace '^v', ''
+          if ($actual -ne $expected) { throw "native/win-build/PagmoWrapper.dll reports '$actual', expected '$expected'" }
         shell: pwsh
 
       - name: Upload nupkg

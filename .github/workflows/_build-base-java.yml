@@ -16,6 +16,8 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # Stamped into the native wrappers (native/cmake/PagmoNetVersion.cmake).
+  PAGMONET_VERSION: ${{ inputs.version }}
 
 jobs:
 
@@ -62,6 +64,13 @@ jobs:
 
       - name: Build native
         run: pwsh PagmoNet4j/scripts/build-native.ps1 -Configuration Release
+        shell: pwsh
+
+      - name: Verify the native DLL carries the release version
+        run: |
+          $actual = (Get-Item PagmoNet4j/pagmoWrapper/win-build/pagmonet4j.dll).VersionInfo.ProductVersion
+          $expected = $env:PAGMONET_VERSION -replace '^v', ''
+          if ($actual -ne $expected) { throw "PagmoNet4j/pagmoWrapper/win-build/pagmonet4j.dll reports '$actual', expected '$expected'" }
         shell: pwsh
 
       - name: Upload native artifact

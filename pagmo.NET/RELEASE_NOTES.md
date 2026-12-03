@@ -1,6 +1,6 @@
 # Release Notes
 
-## Unreleased - pagmo 2.20
+## v1.1.0
 
 The native layer now builds against **pagmo 2.20.0** (previously 2.19.1).
 
@@ -12,21 +12,33 @@ The native layer now builds against **pagmo 2.20.0** (previously 2.19.1).
   The population must be at least as large as the number of reference directions (13 for 2 objectives at the
   default 12 divisions).
 - **Batch fitness evaluation in `de`** - `de.set_bfe(bfe)` (same pattern as `cmaes`, `nsga2`, ...).
-- **`topology.num_vertices()`** on the generic topology, plus `archipelago.get_topology_num_vertices()`.
+- **`topology.num_vertices()`** on the generic topology, plus `archipelago.get_topology()` (a copy of the
+  current type-erased topology) and `archipelago.get_topology_num_vertices()`.
 
 ### Behavior changes inherited from pagmo 2.20
 
 - `nsga2` / `nsga3` no longer require a population size divisible by four.
 - `nsga2`'s `get_name()` is now the complete `"NSGA-II: Non-dominated Sorting Genetic Algorithm II"` (it was
   truncated to `"NSGA-II:"`).
-- Initial populations outside the problem bounds are now rejected by `nsga2`, `nsga3`, `sga` and `moead`
-  instead of silently producing bad offspring; fixes for `ihs` / `bee_colony` hangs and non-finite parameters.
-- PSO's memory mode now preserves its full internal state across `evolve()` calls.
+- Initial populations with non-finite or out-of-bounds genes are now rejected by `nsga2`, `nsga3`, `moead`,
+  `moead_gen` and `sga` instead of silently producing bad offspring.
+- `pso` with `memory = true` now carries positions, personal bests, velocities and the neighbourhood across
+  `evolve()` calls, so two 5-generation calls match one 10-generation call. Non-finite `omega`, `eta1`,
+  `eta2` or `max_vel` are rejected.
+- Upstream fixes for `ihs` / `bee_colony` hangs and other non-finite parameters.
 - `archipelago.set_topology*` pads an undersized topology up to the island count. Setting a topology with
   *more* vertices than islands is still rejected up front (pagmo does not validate that).
 
+### Tooling
+
+- The native wrappers carry the release version (previously a hand-edited constant); the Windows DLLs now
+  have a version resource.
+- The archipelago examples (C# and Java) set a ring topology, so migration actually happens in them.
+- The bindings are generated with SWIG 4.5.1, now pinned for CI and local builds.
+
 ### Fixed
 
+- The C# example project failed to load (invalid `--` inside an XML comment, present in 1.0.0).
 - Java: `de`'s generic log fields (`getRawFields()`) now include `function_evaluation_difference`, matching C#.
 
 ## v1.0.0

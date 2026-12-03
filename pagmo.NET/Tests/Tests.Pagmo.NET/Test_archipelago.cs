@@ -341,7 +341,6 @@ namespace Tests.Pagmo.NET
 
             Assert.That(archi.get_topology_name(), Is.EqualTo("Free form"));
         }
-    
 
         [Test]
         public void SetTopologyPadsUndersizedTopologyToIslandCount()
@@ -378,6 +377,30 @@ namespace Tests.Pagmo.NET
             }
 
             Assert.That(archi.get_topology_num_vertices(), Is.EqualTo(2u));
+        }
+
+        [Test]
+        public void GetTopologyReturnsAnIndependentGenericCopy()
+        {
+            using var archi = new archipelago();
+            using var problem = new TwoDimensionalSingleObjectiveProblemWrapper();
+            using var ringTopo = new ring();
+            archi.set_topology_ring(ringTopo);
+            for (var i = 0; i < 4; i++)
+            {
+                using IAlgorithm algorithm = new de(10u, 0.8, 0.9, 2u, 1e-6, 1e-6, (uint)(60 + i));
+                archi.push_back_island(algorithm, problem, 16u, (uint)(70 + i));
+            }
+
+            using var topology = archi.get_topology();
+
+            Assert.That(topology.get_name(), Is.EqualTo("Ring"));
+            Assert.That(topology.num_vertices(), Is.EqualTo(4u));
+            Assert.That(topology.GetConnectionsData(0u).NeighborIds, Is.EquivalentTo(new[] { 1u, 3u }));
+
+            topology.push_back();
+            Assert.That(topology.num_vertices(), Is.EqualTo(5u));
+            Assert.That(archi.get_topology_num_vertices(), Is.EqualTo(4u), "mutating the copy must not affect the archipelago");
         }
     }
 }

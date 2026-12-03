@@ -123,4 +123,27 @@ class TopologyTest {
             assertEquals(2L, archi.get_topology_num_vertices());
         }
     }
+
+    @Test
+    void getTopologyReturnsAnIndependentGenericCopy() {
+        TwoDimensionalSingleObjectiveProblem prob = new TwoDimensionalSingleObjectiveProblem();
+        de algo = new de(10L);
+        try (ring ringTopo = new ring(); archipelago archi = new archipelago()) {
+            archi.set_topology_ring(ringTopo);
+            for (int i = 0; i < 4; i++) archi.pushBackIsland(algo, prob, 16L, (long) i);
+
+            topology copy = archi.get_topology();
+            try {
+                assertEquals("Ring", copy.get_name());
+                assertEquals(4L, copy.num_vertices());
+                assertEquals(2, copy.get_connections(0).getFirst().size());
+
+                copy.push_back();
+                assertEquals(5L, copy.num_vertices());
+                assertEquals(4L, archi.get_topology_num_vertices(), "mutating the copy must not affect the archipelago");
+            } finally {
+                copy.delete();
+            }
+        }
+    }
 }

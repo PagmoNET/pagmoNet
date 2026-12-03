@@ -123,4 +123,39 @@ public class Test_nsga3 : TestAlgorithmBase
         Assert.That(generic[0].RawFields.ContainsKey("function_evaluations"), Is.True);
         Assert.That(generic[0].ToDisplayString(), Does.Contain("objectives=2"));
     }
+
+    [Test]
+    public void SolvesAThreeObjectiveBenchmark()
+    {
+        // 3 objectives with 12 divisions give 91 reference directions.
+        using var problem = new dtlz(2u, 7u, 3u);
+        using var pop = new population(problem, 92u, 2u);
+        using var algorithm = new nsga3(50u, 1.0, 30.0, 1.0 / 7.0, 20.0, 12u, 0u, true, 5u);
+
+        using var evolved = algorithm.evolve(pop);
+
+        using var fitness = evolved.get_f();
+        Assert.That(fitness.Count, Is.EqualTo(92));
+        using var first = fitness[0];
+        Assert.That(first.Count, Is.EqualTo(3));
+        Assert.That(problem.p_distance(evolved), Is.LessThan(problem.p_distance(pop)),
+            "the evolved population should be closer to the DTLZ2 Pareto front than the random start");
+    }
+
+    [Test]
+    public void InnerReferenceLayerIsAppliedForManyObjectives()
+    {
+        // 8 objectives, 3 outer + 2 inner divisions give 120 + 36 = 156 reference directions
+        // (Deb & Jain, Table I), so 156 individuals are accepted and 155 are not.
+        using var problem = new dtlz(2u, 12u, 8u);
+        using var algorithm = new nsga3(1u, 1.0, 30.0, 0.1, 20.0, 3u, 2u, true, 5u);
+
+        using var exact = new population(problem, 156u, 2u);
+        using var evolved = algorithm.evolve(exact);
+        Assert.That(evolved.size(), Is.EqualTo(156u));
+
+        using var tooSmall = new population(problem, 155u, 2u);
+        var ex = Assert.Catch(() => { using var _ = algorithm.evolve(tooSmall); });
+        Assert.That(ex!.Message, Does.Contain("156"));
+    }
 }

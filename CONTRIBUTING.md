@@ -59,6 +59,7 @@ runtime via `dlopen`/`LoadLibrary` (supply it with a companion package, a system
 ```powershell
 $env:VCPKG_ROOT = "C:\vcpkg"
 pwsh pagmo.NET/scripts/build-native.ps1 -Configuration Release
+# The native version is taken from the package version file; set PAGMONET_VERSION to override.
 # Windows → native/win-build/PagmoWrapper.dll ; Linux/macOS → native/build/libPagmoWrapper.{so,dylib}
 ```
 

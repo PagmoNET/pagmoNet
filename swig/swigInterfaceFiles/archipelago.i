@@ -264,6 +264,12 @@ inline void require_topology_fits(std::size_t num_vertices, std::size_t num_isla
         self->set_migrant_handling(m);
     }
 
+    // A copy of the archipelago's current (type-erased) topology: name, vertex count and connections.
+    // Mutating the returned object does not affect the archipelago.
+    pagmo::topology get_topology() const {
+        return self->get_topology();
+    }
+
     std::string get_topology_name() const {
         return self->get_topology().get_name();
     }

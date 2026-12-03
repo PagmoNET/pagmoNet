@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
-project(pagmonet4j VERSION 1.0.0)
+
+# The version comes from the release (PAGMONET_VERSION) or, locally, from gradle.properties.
+include("${CMAKE_CURRENT_LIST_DIR}/../../native/cmake/PagmoNetVersion.cmake")
+pagmonet_resolve_version("${CMAKE_CURRENT_LIST_DIR}/../gradle.properties"
+    "\nversion=[ \t]*([^ \t\r\n]+)")
+project(pagmonet4j VERSION ${PAGMONET_VERSION_NUMERIC})
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -153,6 +158,8 @@ add_library(pagmonet4j SHARED
     ${PAGMOWRAPPER_SOURCES}
     "${JNI_WRAP_SRC}"
 )
+
+pagmonet_add_version_resource(pagmonet4j "PagmoNet native JNI wrapper for pagmo2 (Java)")
 
 target_include_directories(pagmonet4j PRIVATE
     ${JNI_INCLUDE_DIRS}

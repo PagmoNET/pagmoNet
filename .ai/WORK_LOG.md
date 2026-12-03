@@ -4,6 +4,26 @@ Active journal for cross-session / cross-device continuity. Newest session on to
 
 ---
 
+## 2026-12-02 - 1.1.0 prep: missed tests, version bump, examples
+
+- Version 1.1.0 in all version files (native CMake versions still hand-bumped; ROADMAP item stands).
+- New tests: initial-population bounds (nsga2/nsga3/moead/moead_gen/sga), PSO memory continuation and
+  non-finite params, NSGA-III on 3- and 8-objective DTLZ2, `archipelago.get_topology()`. C# 662/662,
+  Java+Kotlin 593 pass / 0 fail.
+- Handwritten API docs gate fixed (ExclusiveCloneAdapter). `docs/api-reference.md` still stale.
+- All examples run against local 1.1.0 (C# via a scratch local NuGet feed; Java/Kotlin via a scratch
+  Gradle dependency-substitution init script). Examples reference PUBLISHED packages as committed.
+- The vcpkg x64-windows IPOPT DLL is unusable for testing (defaults to HSL, no libhsl.dll -> rc -12,
+  same on 1.0.0). Use the Pagmo.NET.Ipopt companion payload instead (rc 0).
+- Fixed: C#/Java archipelago examples now set an empty ring (migration events 0 -> 60-90).
+- Native version: `native/cmake/PagmoNetVersion.cmake` resolves -DPAGMONET_VERSION > env PAGMONET_VERSION
+  (set by the `_build-base-*` workflows from the release version) > the package version file; adds a Windows
+  VERSIONINFO resource. Only two places to bump now: Directory.Build.props (x2) and gradle.properties (x2).
+- `docs/api-reference.md` regenerated; ApiDocGen writes package-relative paths and the script always builds.
+- Next: push and see what CI says (Linux/macOS, setup-swig action, version stamping + verify steps).
+
+---
+
 ## 2026-12-01 (later) - SWIG 4.4.0 -> 4.5.1 (branch `swig-4.5.1`, on top of `pagmo-2.20-support`)
 
 - Regenerating with 4.5.1 changes nothing but the version comment (+ C# zero-initialising the return

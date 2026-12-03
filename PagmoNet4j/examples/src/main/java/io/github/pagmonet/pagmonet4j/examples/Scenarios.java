@@ -133,6 +133,10 @@ final class Scenarios {
         try (RastriginProblem prob = new RastriginProblem();
              archipelago archi = new archipelago()) {
 
+            // Without a topology islands never exchange individuals (the default is "unconnected").
+            // Set an EMPTY ring first: it grows by one vertex with every island pushed below.
+            try (ring topo = new ring()) { archi.set_topology_ring(topo); }
+
             for (int i = 0; i < Main.DEFAULT_ISLAND_COUNT; i++) {
                 try (de algo = new de(60L, 0.8, 0.9, 2L, 1e-6, 1e-6, 101L + i)) {
                     if (verbose) algo.set_verbosity(1L);
@@ -142,6 +146,9 @@ final class Scenarios {
 
             archi.evolve(15L);
             archi.waitCheck();
+
+            System.out.printf("    topology: %s, migration events: %d%n",
+                archi.get_topology_name(), archi.get_migration_log_entry_count());
 
             return Main.getArchipelagoBestFitness(archi);
         }
