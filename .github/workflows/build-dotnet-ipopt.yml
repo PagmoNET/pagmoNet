@@ -12,6 +12,7 @@ on:
       - 'pagmo.NET/**'
       - 'pagmo.NET.ipopt/**'
       - '.github/workflows/build-dotnet-ipopt.yml'
+      - '.github/actions/**'
   pull_request:
     branches: [main]
     paths:
@@ -23,6 +24,7 @@ on:
       - 'pagmo.NET/**'
       - 'pagmo.NET.ipopt/**'
       - '.github/workflows/build-dotnet-ipopt.yml'
+      - '.github/actions/**'
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
