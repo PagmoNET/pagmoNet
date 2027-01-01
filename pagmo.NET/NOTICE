@@ -5,7 +5,7 @@ Pagmo.NET is original work licensed under the Mozilla Public License 2.0
 (see LICENSE). The distributed native library (PagmoWrapper) statically links
 the third-party components listed below, each of which retains its own license.
 
-  pagmo2 2.19.1
+  pagmo2 2.20.0
     COIN-OR / European Space Agency
     https://github.com/esa/pagmo2
     GPL-3.0-or-later OR LGPL-3.0-or-later

@@ -53,29 +53,53 @@ namespace pagmo
         private sealed class ExclusiveCloneAdapter : ManagedProblemBase
         {
             private readonly IProblem _inner;
+            /// <summary>Wraps <paramref name="inner"/>, a clone owned exclusively by one island.</summary>
+            /// <param name="inner">The cloned managed problem; disposed together with this adapter.</param>
             public ExclusiveCloneAdapter(IProblem inner) { _inner = inner; }
 
+            /// <inheritdoc />
             public override DoubleVector fitness(DoubleVector x) => _inner.fitness(x);
+            /// <inheritdoc />
             public override PairOfDoubleVectors get_bounds() => _inner.get_bounds();
+            /// <summary>Reports <see cref="ThreadSafety.Basic"/>: the clone is only ever used by its own island.</summary>
             public override ThreadSafety get_thread_safety() => ThreadSafety.Basic;
+            /// <inheritdoc />
             public override string get_name() => _inner.get_name();
+            /// <inheritdoc />
             public override string get_extra_info() => _inner.get_extra_info();
+            /// <inheritdoc />
             public override uint get_nobj() => _inner.get_nobj();
+            /// <inheritdoc />
             public override uint get_nec() => _inner.get_nec();
+            /// <inheritdoc />
             public override uint get_nic() => _inner.get_nic();
+            /// <inheritdoc />
             public override uint get_nix() => _inner.get_nix();
+            /// <inheritdoc />
             public override bool has_gradient() => _inner.has_gradient();
+            /// <inheritdoc />
             public override DoubleVector gradient(DoubleVector x) => _inner.gradient(x);
+            /// <inheritdoc />
             public override bool has_gradient_sparsity() => _inner.has_gradient_sparsity();
+            /// <inheritdoc />
             public override SparsityPattern gradient_sparsity() => _inner.gradient_sparsity();
+            /// <inheritdoc />
             public override bool has_hessians() => _inner.has_hessians();
+            /// <inheritdoc />
             public override VectorOfVectorOfDoubles hessians(DoubleVector x) => _inner.hessians(x);
+            /// <inheritdoc />
             public override bool has_hessians_sparsity() => _inner.has_hessians_sparsity();
+            /// <inheritdoc />
             public override VectorOfSparsityPattern hessians_sparsity() => _inner.hessians_sparsity();
+            /// <inheritdoc />
             public override bool has_batch_fitness() => _inner.has_batch_fitness();
+            /// <inheritdoc />
             public override DoubleVector batch_fitness(DoubleVector dvs) => _inner.batch_fitness(dvs);
+            /// <inheritdoc />
             public override bool has_set_seed() => _inner.has_set_seed();
+            /// <inheritdoc />
             public override void set_seed(uint seed) => _inner.set_seed(seed);
+            /// <summary>Disposes the wrapped clone along with this adapter.</summary>
             public override void Dispose() { _inner.Dispose(); base.Dispose(); }
         }
 

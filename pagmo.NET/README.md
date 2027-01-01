@@ -6,12 +6,12 @@
 providing high-quality metaheuristic and gradient-based optimization routines with multi-island
 parallel evolution support.
 
-The wrapper is built with [SWIG 4.4](https://www.swig.org/) and supports Windows x64, Linux x64, and macOS (arm64 + x86_64 universal binary).
+The wrapper is built with [SWIG 4.5](https://www.swig.org/) and supports Windows x64, Linux x64, and macOS (arm64 + x86_64 universal binary).
 
 > **Using Java or Kotlin?** The same pagmo2 core is also wrapped as **[PagmoNet4j](https://github.com/PagmoNET/pagmoNet)** — the two APIs are kept deliberately close.
 
 ```
-dotnet add package Pagmo.NET --version 1.0.0
+dotnet add package Pagmo.NET --version 1.1.0
 ```
 
 The NuGet package is self-contained — native runtime libraries for Windows x64, Linux x64, and
@@ -20,7 +20,7 @@ macOS (universal binary) are bundled in `runtimes/`. No additional installation 
 For the built-in `ipopt` gradient-based solver, also add the companion native-runtime package:
 
 ```
-dotnet add package Pagmo.NET.Ipopt --version 1.0.0
+dotnet add package Pagmo.NET.Ipopt --version 1.1.0
 ```
 
 The base `Pagmo.NET` already contains the `ipopt` algorithm — it loads `libipopt` at runtime via

@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <!-- Framework-dependent test machines may only have a newer major .NET installed (e.g. .NET 10,
-         no .NET 8) -- roll forward instead of requiring an exact major-version match. Self-contained
+         no .NET 8); roll forward instead of requiring an exact major-version match. Self-contained
          builds bundle their own runtime, so this is a no-op for those. -->
     <RollForward>LatestMajor</RollForward>
   </PropertyGroup>
@@ -21,7 +21,7 @@
          The "ipopt" scenario then prints a friendly note and skips; every other scenario still runs.
 
          Version "*-*" floats to the newest published release (incl. prereleases), so it never needs
-         bumping. Pin it to an explicit version like "1.0.0" for a reproducible build. -->
+         bumping. Pin it to an explicit version like "1.1.0" for a reproducible build. -->
     <PackageReference Include="Pagmo.NET.Ipopt" Version="*-*" />
   </ItemGroup>
 

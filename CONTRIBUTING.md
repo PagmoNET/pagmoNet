@@ -35,7 +35,7 @@ pagmoNet/
 |------|---------|-----------|
 | vcpkg | latest, `VCPKG_ROOT` set | building the native layer |
 | CMake | 3.20+ | native builds (bundled with recent VS) |
-| SWIG | 4.4.x | regenerating wrappers (`swig` on PATH, or `SWIG_EXE`/`SWIG_HOME`) |
+| SWIG | 4.5.1 (pinned in `scripts/swig-version.txt`) | regenerating wrappers (`swig` on PATH, or `SWIG_EXE`/`SWIG_HOME`). CI installs exactly this version via `.github/actions/setup-swig`; on Linux/macOS use `scripts/install-swig.sh <prefix>` (distro packages are too old) |
 | PowerShell | 7+ (`pwsh`) | the build/bundle scripts |
 | Visual Studio 2022 / Build Tools | 2022+ | C++ toolchain (Windows); GCC/Clang on Linux/macOS |
 | .NET SDK | 10.x | building/testing the C# packages |
@@ -59,6 +59,7 @@ runtime via `dlopen`/`LoadLibrary` (supply it with a companion package, a system
 ```powershell
 $env:VCPKG_ROOT = "C:\vcpkg"
 pwsh pagmo.NET/scripts/build-native.ps1 -Configuration Release
+# The native version is taken from the package version file; set PAGMONET_VERSION to override.
 # Windows → native/win-build/PagmoWrapper.dll ; Linux/macOS → native/build/libPagmoWrapper.{so,dylib}
 ```
 

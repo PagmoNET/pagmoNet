@@ -46,6 +46,9 @@ public:
     // Get the connections to a vertex.
     extern std::pair<std::vector<std::size_t>, vector_double> get_connections(std::size_t) const;
 
+    // Number of vertices (pagmo >= 2.20).
+    extern std::size_t num_vertices() const;
+
     // Add a vertex.
     extern void push_back();
     // Add multiple vertices.

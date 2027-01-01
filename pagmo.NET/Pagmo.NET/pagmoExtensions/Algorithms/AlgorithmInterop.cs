@@ -22,6 +22,7 @@ namespace pagmo
                 ipopt ipoptAlgorithm => ipoptAlgorithm.to_algorithm(),
 #endif
                 nsga2 nsga2Algorithm => nsga2Algorithm.to_algorithm(),
+                nsga3 nsga3Algorithm => nsga3Algorithm.to_algorithm(),
                 nlopt nloptAlgorithm => nloptAlgorithm.to_algorithm(),
                 moead moeadAlgorithm => moeadAlgorithm.to_algorithm(),
                 moead_gen moeadGenerationalAlgorithm => moeadGenerationalAlgorithm.to_algorithm(),

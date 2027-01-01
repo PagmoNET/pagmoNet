@@ -1,0 +1,6 @@
+# SHA-256 of the official SWIG release archives (https://www.swig.org/download.html).
+# Used by scripts/install-swig.sh (source tarball, Linux/macOS) and
+# .github/actions/setup-swig (swigwin zip, Windows). To bump SWIG: change
+# scripts/swig-version.txt and add both hashes here.
+7fec50b27deddab5455a9633780b6341eddfb96215a7619e93a76eb27178f653  swig-4.5.1.tar.gz
+6a8662c063ba4d1e72beaecef24da4af3d631d73ffdde958fb42aa50fdefb962  swigwin-4.5.1.zip

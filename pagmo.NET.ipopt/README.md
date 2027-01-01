@@ -18,7 +18,7 @@ IPOPT is a gradient-based interior-point solver for large-scale nonlinear constr
 
 Once published to NuGet.org:
 ```
-dotnet add package Pagmo.NET.Ipopt --version 1.0.0
+dotnet add package Pagmo.NET.Ipopt --version 1.1.0
 ```
 
 ## Usage

@@ -18,6 +18,7 @@ public:
     extern void set_verbosity(unsigned level);
     extern unsigned get_verbosity() const;
     extern unsigned get_gen() const;
+    extern void set_bfe(const pagmo::bfe &b);
     extern std::string get_name() const;
     extern std::string get_extra_info() const;
     extern const log_type& get_log() const;

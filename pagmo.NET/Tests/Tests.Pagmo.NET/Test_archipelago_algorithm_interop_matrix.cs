@@ -34,6 +34,7 @@ public class Test_archipelago_algorithm_interop_matrix
 
         // Multi-objective paths.
         yield return new TestCaseData((Func<algorithm>)(() => new nsga2(3u).to_algorithm()), (Func<IProblem>)(() => new TwoDimensionalMultiObjectiveProblemWrapper()), 2u, 2).SetName("Nsga2_ArchipelagoRuntimeBridge");
+        yield return new TestCaseData((Func<algorithm>)(() => new nsga3(3u).to_algorithm()), (Func<IProblem>)(() => new TwoDimensionalMultiObjectiveProblemWrapper()), 2u, 2).SetName("Nsga3_ArchipelagoRuntimeBridge");
         yield return new TestCaseData((Func<algorithm>)(() => new moead(3u).to_algorithm()), (Func<IProblem>)(() => new TwoDimensionalMultiObjectiveProblemWrapper()), 2u, 2).SetName("Moead_ArchipelagoRuntimeBridge");
         yield return new TestCaseData((Func<algorithm>)(() => new moead_gen(3u).to_algorithm()), (Func<IProblem>)(() => new TwoDimensionalMultiObjectiveProblemWrapper()), 2u, 2).SetName("MoeadGen_ArchipelagoRuntimeBridge");
         yield return new TestCaseData((Func<algorithm>)(() => new maco(3u, 16u).to_algorithm()), (Func<IProblem>)(() => new TwoDimensionalMultiObjectiveProblemWrapper()), 2u, 2).SetName("Maco_ArchipelagoRuntimeBridge");

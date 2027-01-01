@@ -22,9 +22,9 @@ try {
         throw "Timed out waiting for dotnet build lock '$mutexName'."
     }
 
-    if (-not (Test-Path $assemblyPath)) {
-        dotnet build (Join-Path $repoRoot "Pagmo.NET/Pagmo.NET.csproj") -c $Configuration -f $Framework | Out-Null
-    }
+    # Always (incrementally) build: reusing an existing assembly would silently document a stale API.
+    dotnet build (Join-Path $repoRoot "Pagmo.NET/Pagmo.NET.csproj") -c $Configuration -f $Framework | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "dotnet build failed ($LASTEXITCODE)." }
 
     dotnet run --project $toolProjectPath --configuration $Configuration -- $assemblyPath $outputPath
 }

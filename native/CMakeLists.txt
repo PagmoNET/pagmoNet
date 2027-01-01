@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
-project(PagmoWrapper VERSION 1.0.0)
+
+# The version comes from the release (PAGMONET_VERSION) or, locally, from the C# package version.
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/PagmoNetVersion.cmake")
+pagmonet_resolve_version("${CMAKE_CURRENT_SOURCE_DIR}/../pagmo.NET/Directory.Build.props"
+    "<Version>([^<\r\n]+)</Version>")
+project(PagmoWrapper VERSION ${PAGMONET_VERSION_NUMERIC})
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -76,6 +81,8 @@ add_library(PagmoWrapper SHARED
     dynamic_library.cpp
     deferred_ipopt.cpp
 )
+
+pagmonet_add_version_resource(PagmoWrapper "PagmoNet native wrapper for pagmo2 (.NET)")
 
 target_include_directories(PagmoWrapper PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}

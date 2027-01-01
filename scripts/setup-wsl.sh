@@ -10,9 +10,15 @@ set -euo pipefail
 echo "==> [1/5] System build tools (sudo)"
 sudo apt-get update
 sudo apt-get install -y \
-  cmake build-essential swig git curl zip unzip tar pkg-config \
+  cmake build-essential libpcre2-dev git curl zip unzip tar pkg-config \
   autoconf autoconf-archive automake libtool patchelf \
   openjdk-21-jdk
+
+# Distro swig is too old/unpinned for these bindings: build the pinned release
+# (scripts/swig-version.txt, checksum-verified) into ~/.local/swig. No-op if already installed.
+echo "==> [1b/5] SWIG (pinned, user-local)"
+bash "$(dirname "$(readlink -f "$0")")/install-swig.sh" "$HOME/.local/swig"
+export PATH="$HOME/.local/swig/bin:$PATH"
 
 echo "==> [2/5] .NET SDK 10 (user-local)"
 if [ ! -x "$HOME/.dotnet/dotnet" ]; then
@@ -41,7 +47,7 @@ if ! grep -q 'pagmoNet WSL env' ~/.bashrc 2>/dev/null; then
   cat >> ~/.bashrc <<RC
 
 # pagmoNet WSL env
-export PATH="\$HOME/.dotnet:\$HOME/.dotnet/tools:\$HOME/.local/bin:\$PATH"
+export PATH="\$HOME/.dotnet:\$HOME/.dotnet/tools:\$HOME/.local/bin:\$HOME/.local/swig/bin:\$PATH"
 export VCPKG_ROOT="\$HOME/vcpkg"
 export JAVA_HOME="${JAVA_HOME_GUESS}"
 RC

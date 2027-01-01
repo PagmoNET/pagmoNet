@@ -11,14 +11,15 @@
 # stage a source copy to ~/pagmoNet-build, build there, and copy the finished packages back.
 #
 # Reuses the repo's Linux-aware PowerShell build scripts via the user-local pwsh; packaging
-# (dotnet pack / gradle) is plain bash. Version is 1.0.0-local.
+# (dotnet pack / gradle) is plain bash. Version is 1.1.0-local.
 set -euo pipefail
 
 SRC="/mnt/c/src/pagmoSharp/pagmoNet"
 BUILD="$HOME/pagmoNet-build"
 OUT="/mnt/c/src/pagmoSharp/local-packages-linux"
-VER="1.0.0-local"
-export PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$HOME/.local/bin:$PATH"
+VER="1.1.0-local"
+export PAGMONET_VERSION="$VER"
+export PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$HOME/.local/bin:$HOME/.local/swig/bin:$PATH"
 export VCPKG_ROOT="${VCPKG_ROOT:-$HOME/vcpkg}"
 export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")}"
 PWSH="$(command -v pwsh)"

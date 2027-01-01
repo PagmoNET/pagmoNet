@@ -50,4 +50,41 @@ class DeTest extends AlgorithmTestBase {
             assertEquals(typed.get(0).functionEvaluations(), (long) first.getRawFields().get("function_evaluations"));
         }
     }
+
+    @Test
+    void batchFitnessEvaluatorCanBeSet() {
+        try (TwoDimensionalSingleObjectiveProblem prob = new TwoDimensionalSingleObjectiveProblem();
+             problem wrapped = new problem(prob);
+             de algo = new de(10L, 0.8, 0.9, 2L, 1e-6, 1e-6, 11L);
+             default_bfe raw = new default_bfe()) {
+            bfe evaluator = raw.to_bfe();
+            try {
+                algo.set_bfe(evaluator);
+                try (population pop = new population(wrapped, 16L, 2L);
+                     population evolved = algo.evolve(pop);
+                     problem evolvedProblem = evolved.get_problem()) {
+                    assertEquals(16L, evolved.size());
+                    assertTrue(evolvedProblem.get_fevals().longValue() > 16L,
+                        "evolving with a bfe must still evaluate trial vectors");
+                }
+            } finally {
+                evaluator.delete();
+            }
+        }
+    }
+
+    @Test
+    void rawFieldsIncludeFunctionEvaluationDifference() {
+        // Parity with the C# DeLogLine.RawFields shape.
+        try (TwoDimensionalSingleObjectiveProblem prob = new TwoDimensionalSingleObjectiveProblem();
+             problem wrapped = new problem(prob);
+             de algo = new de(10L);
+             population pop = new population(wrapped, 32L, 2L)) {
+            algo.set_verbosity(1L);
+            try (population ignored = algo.evolve(pop)) {}
+            var typed = algo.getTypedLogLines();
+            assertFalse(typed.isEmpty());
+            assertTrue(typed.get(0).getRawFields().containsKey("function_evaluation_difference"));
+        }
+    }
 }

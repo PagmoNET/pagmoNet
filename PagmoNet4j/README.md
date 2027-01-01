@@ -18,11 +18,11 @@ repositories {
     }
 }
 dependencies {
-    implementation("io.github.pagmonet:pagmonet4j:1.0.0")
+    implementation("io.github.pagmonet:pagmonet4j:1.1.0")
     // optional: Kotlin DSL extensions
-    implementation("io.github.pagmonet:pagmonet4j-kotlin:1.0.0")
+    implementation("io.github.pagmonet:pagmonet4j-kotlin:1.1.0")
     // optional: IPOPT gradient-based solver native runtime (see below)
-    implementation("io.github.pagmonet:pagmonet4j-ipopt:1.0.0")
+    implementation("io.github.pagmonet:pagmonet4j-ipopt:1.1.0")
 }
 ```
 

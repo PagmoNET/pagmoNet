@@ -14,7 +14,7 @@ For how to relink `PagmoWrapper` against modified versions of the LGPL component
 
 | Component | Version | License | Full text below |
 |---|---|---|---|
-| pagmo2 | 2.19.1 | LGPL-3.0-or-later (with GPL-3.0-or-later option) | §1 |
+| pagmo2 | 2.20.0 | LGPL-3.0-or-later (with GPL-3.0-or-later option) | §1 |
 | NLopt | 2.10.0 | LGPL-2.1-or-later (portions MIT) | §2 |
 | Boost (any, graph, safe-numerics, serialization) | — | BSL-1.0 | §3 |
 | Intel oneTBB | 2022.x | Apache-2.0 | §4 |
@@ -24,7 +24,7 @@ For how to relink `PagmoWrapper` against modified versions of the LGPL component
 
 ## 1. pagmo2 — LGPL-3.0-or-later / GPL-3.0-or-later
 
-**Source:** https://github.com/esa/pagmo2 (v2.19.1)
+**Source:** https://github.com/esa/pagmo2 (v2.20.0)
 
 pagmo2 is offered under the GNU LGPL-3.0-or-later **or** GPL-3.0-or-later and is used here
 under the **LGPL-3.0-or-later**. The LGPL-3.0 incorporates the terms of the GPL-3.0 by

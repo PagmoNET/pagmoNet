@@ -95,7 +95,7 @@ algorithm logs after each scenario.
 
 | Feature | Notes |
 |---|---|
-| All major pagmo algorithms | `de`, `sade`, `pso`, `cmaes`, `nsga2`, `moead`, and more |
+| All major pagmo algorithms | `de`, `sade`, `pso`, `cmaes`, `nsga2`, `nsga3`, `moead`, and more |
 | All built-in benchmark problems | `rosenbrock`, `rastrigin`, `dtlz`, `wfg`, and more |
 | Multi-island archipelago | Topology, migration, and policy wiring |
 | Custom C# problems (`IProblem` / `ManagedProblemBase`) | Full lifecycle with exception-safe callbacks |

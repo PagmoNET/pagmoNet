@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0
+
+Released in lockstep with `pagmonet4j` 1.1.0, which moves to pagmo 2.20.0. This companion is still a pure
+`libipopt` payload; its contents and loading behaviour are unchanged.
+
 ## v1.0.0
 
 First stable release.
